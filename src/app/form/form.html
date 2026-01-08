@@ -1,0 +1,28 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label for="username">Username</label>
+    <input id="username" formControlName="username" />
+    
+    <label for="email">Email</label>
+    <input id="email" formControlName="email" />
+
+    <label for="password">Password</label>
+    <input id="password" formControlName="password" />
+    
+    <button type="submit" [disabled]="!form.valid">Submit</button>
+  </form>
+
+
+  <form [formGroup]="form2" (ngSubmit)="onSubmit2()">
+    <div formArrayName="emails">
+        @for (control of emailControls; track $index) {
+            <div>
+                <label [for]="'email' + $index">Email {{ $index + 1 }}</label>
+                <input [id]="'email' + $index" [formControlName]="$index" />
+                <button (click)="removeEmail($index)">Remove</button>
+            </div>
+        }
+
+    </div>
+    <button (click)="addEmail()">Add Email</button>
+    <button type="submit" [disabled]="!form2.valid">Submit</button>
+  </form>

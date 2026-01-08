@@ -1,0 +1,53 @@
+<div class="store-test">
+  <h3>🔍 Test del Store de NgRx</h3>
+  
+  <div class="state-info">
+    <p><strong>Estado actual:</strong></p>
+    <ul>
+      <li>Loading: {{ loading$ | async }}</li>
+      <li>Loaded: {{ loaded$ | async }}</li>
+      <li>Error: {{ (error$ | async) || 'null' }}</li>
+      <li>Total usuarios: {{ totalUsers$ | async }}</li>
+      <li>Selected User info: {{ (selectedUser | async) | json }}</li>
+      
+    </ul>
+  </div>
+  
+  <div class="actions">
+    <h4>Acciones:</h4>
+    <button (click)="dispatchLoadUsers()" [disabled]="(loading$ | async) === true">
+      Dispatch Load Users
+    </button>
+    
+    <button (click)="dispatchAddUser()" [disabled]="(loading$ | async) === true">
+      Dispatch Add User
+    </button>
+    
+    <button (click)="dispatchSelectUser(1)">
+      Select User ID 1
+    </button>
+  </div>
+  
+  <div class="users-list">
+    <h4>Usuarios en store:</h4>
+    @if (loading$ | async) {
+      <p>Cargando...</p>
+    }
+    
+    <ul>
+      @for (user of users$ | async; track user.id) {
+        <li (click)="dispatchSelectUser(user.id)" [class.selected]="(selectedUserId$ | async) === user.id">
+          {{ user.firstName }} {{ user.lastName }} 
+          (ID: {{ user.id }})
+          @if (user.active !== undefined) {
+            <span (click)="setActive(user.id)" [class.active]="user.active" [class.inactive]="!user.active">
+              {{ user.active ? 'Activo' : 'Inactivo' }}
+            </span>
+          }
+        </li>
+      } @empty {
+        <li>No hay usuarios en el store</li>
+      }
+    </ul>
+  </div>
+</div>

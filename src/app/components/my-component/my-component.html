@@ -1,0 +1,9 @@
+@let name = user.firstName;
+   <li (click)="select.emit(user)" appMyDirective [appHighlight]="name === 'John' ? 'green' : 'red'"> 
+@if(name === 'John'){
+    <u><i>{{ name | upperCasePiPe }} </i></u>
+} @else {
+    {{ name | upperCasePiPe }}
+}
+    
+</li>

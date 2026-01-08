@@ -1,0 +1,43 @@
+
+<h1 i18n="@@homeTitle">Bienvenido</h1>
+<p i18n>Hola {{ name }}, esta es tu cuenta.</p>
+
+<input type="text" placeholder="Search for products..." [value]="searchQuery()" (input)="onSearchChange($event)">
+<ul>
+  @for(product of filteredProductsSignal(); track product.getId()){
+    <li>{{ product.getName() }}</li>
+  }
+</ul>
+
+<a>Selected user :</a> <u>{{ modifiedName() }}</u>
+<input type="text" [value]="getValue() | async" />
+
+<p>{{ name.value | json }}</p>
+
+<ul>    @for(user of users(); track user.id){
+        <app-my-component (click)="modifyName(user)"
+            [user]="user"
+            (select)="onSelect(user)"
+        ></app-my-component>
+        } @empty {
+            <p>No users found</p>
+        }
+
+  </ul>
+
+
+  <button (click)="updateProduct()">Update Product</button>
+  @for(data of getProductsAsObservable() | async; track data.getId()){
+    <p style="color: rgb(255, 0, 195);"> name: {{ data.getName() }}</p>
+  }
+
+  
+  <div>
+    <h1>Contador: {{ count | async}}</h1>
+    <h1>selected user: {{selectedUser | async | json}}</h1>
+    <button (click)="incrementCounter()">Incrementar</button>
+    <button (click)="decrementCounter()">Decrementar</button>
+    <button (click)="incrementByValue(5)">Incrementar por 5</button>
+    <button (click)="changeUserName()" > change name </button>
+  </div>
+
